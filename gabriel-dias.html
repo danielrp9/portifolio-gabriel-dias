@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gabriel Dias | Engenheiro de Minas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --copper: #b87333; --bg-dark: #0a0a0a; }
+        body { background-color: var(--bg-dark); color: #e5e5e5; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+        .font-heading { font-family: 'Space Grotesk', sans-serif; }
+
+        #preloader { position: fixed; inset: 0; background: #000; z-index: 9999; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+        .loader-line { width: 0%; height: 2px; background: var(--copper); margin-top: 20px; }
+
+        /* Accordion Moderno */
+        .project-content { max-height: 0; overflow: hidden; transition: all 0.7s cubic-bezier(0.19, 1, 0.22, 1); opacity: 0; }
+        .project-item.active .project-content { max-height: 800px; opacity: 1; padding-top: 2.5rem; padding-bottom: 2.5rem; }
+        .project-item.active .plus-icon { transform: rotate(135deg); color: var(--copper); }
+        
+        .text-outline { -webkit-text-stroke: 1px rgba(255,255,255,0.15); color: transparent; }
+        
+        /* Ajuste da Foto: Grayscale para Colorido no Hover */
+        .img-profile { 
+            filter: grayscale(100%) contrast(110%); 
+            border-left: 1px solid var(--copper); 
+            transition: filter 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+        .group:hover .img-profile { 
+            filter: grayscale(0%) contrast(100%); 
+        }
+        
+        .nav-link { font-size: 10px; letter-spacing: 0.4em; text-transform: uppercase; transition: color 0.3s; }
+        .nav-link:hover { color: var(--copper); }
+
+        /* Menu Mobile Overlay */
+        #mobile-menu {
+            position: fixed;
+            inset: 0;
+            background: #000;
+            z-index: 100;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .hero-title { line-height: 0.8; letter-spacing: -0.04em; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body>
+
+    <div id="preloader">
+        <h2 class="font-heading text-[10px] tracking-[0.8em] uppercase text-[--copper] animate-pulse">Gabriel Dias — Engenharia</h2>
+        <div class="w-48 h-[1px] bg-white/10 mt-6"><div class="loader-line"></div></div>
+    </div>
+
+    <nav class="fixed top-0 w-full z-[110] p-6 md:p-10 flex justify-between items-center mix-blend-difference">
+        <span class="font-heading font-bold text-xl tracking-tighter uppercase cursor-pointer" onclick="window.scrollTo(0,0)">GD</span>
+        
+        <div class="hidden md:flex space-x-12">
+            <a href="#about" class="nav-link">Sobre</a>
+            <a href="#services" class="nav-link">Serviços</a>
+            <a href="#portfolio" class="nav-link">Projetos</a>
+            <a href="#contact" class="nav-link">Contato</a>
+        </div>
+
+        <button id="menu-toggle" class="md:hidden text-[10px] tracking-[0.3em] uppercase border border-white/20 px-4 py-2 hover:bg-white hover:text-black transition">
+            Menu
+        </button>
+    </nav>
+
+    <div id="mobile-menu">
+        <a href="#about" class="font-heading text-4xl uppercase tracking-tighter mobile-nav-link">Sobre</a>
+        <a href="#services" class="font-heading text-4xl uppercase tracking-tighter mobile-nav-link">Serviços</a>
+        <a href="#portfolio" class="font-heading text-4xl uppercase tracking-tighter mobile-nav-link">Projetos</a>
+        <a href="#contact" class="font-heading text-4xl uppercase tracking-tighter mobile-nav-link">Contato</a>
+        <button id="close-menu" class="mt-10 text-[--copper] text-xs tracking-widest uppercase">Fechar</button>
+    </div>
+
+    <section id="hero" class="min-h-screen flex flex-col justify-center px-6 md:px-20 relative overflow-hidden">
+        <div class="z-10">
+            <div class="overflow-hidden mb-4">
+                <span class="text-[--copper] text-[10px] md:text-xs uppercase tracking-[0.6em] block">Grão Mogol, MG — Brasil</span>
+            </div>
+            <h1 class="font-heading hero-title text-[18vw] md:text-[13vw] font-black uppercase">
+                <span class="block">GABRIEL</span>
+                <span class="text-outline block">DIAS</span>
+            </h1>
+            <div class="mt-8 flex items-center space-x-4 md:space-x-6 overflow-hidden">
+                <div class="h-[1px] w-12 md:w-20 bg-[--copper]"></div>
+                <p class="text-xs md:text-xl font-light tracking-widest uppercase opacity-60">Consultoria para Mineradoras</p>
+            </div>
+        </div>
+        
+        <div class="absolute right-[-10%] bottom-[-5%] opacity-5 pointer-events-none">
+            <h2 class="font-heading text-[40vw] leading-none select-none">MINING</h2>
+        </div>
+    </section>
+
+    <section id="about" class="py-24 md:py-32 px-6 md:px-24 border-t border-white/5">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 md:gap-24 items-center">
+            <div class="relative group order-2 md:order-1">
+                <div class="absolute -inset-4 border border-[--copper]/30 translate-x-4 translate-y-4 group-hover:translate-x-0 group-hover:translate-y-0 transition-transform duration-700"></div>
+                <img src="assets/img/gabriel-profile.jpeg" 
+                     alt="Gabriel Dias" class="img-profile w-full aspect-[4/5] object-cover relative z-10">
+            </div>
+            <div class="order-1 md:order-2">
+                <h2 class="font-heading text-4xl md:text-6xl font-bold mb-8 md:mb-12 uppercase leading-tight">Engenharia com<br><span class="text-[--copper]">Propósito.</span></h2>
+                <p class="text-zinc-400 text-lg leading-relaxed mb-10">
+                    Baseado em **Grão Mogol**, Gabriel Dias consolidou sua carreira na gestão de ativos minerais complexos. Atuando como consultor independente, ele traduz dados técnicos em decisões lucrativas para mineradoras.
+                </p>
+                <div class="space-y-4 md:space-y-6 border-t border-white/10 pt-10">
+                    <div class="flex justify-between items-center text-xs md:text-sm">
+                        <span class="uppercase tracking-widest text-[--copper]">Localização</span>
+                        <span class="uppercase">Minas Gerais, Brasil</span>
+                    </div>
+                    <div class="flex justify-between items-center text-xs md:text-sm">
+                        <span class="uppercase tracking-widest text-[--copper]">E-mail</span>
+                        <span class="lowercase">gabrieldiascorreia@outlook.com</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="bg-white text-black py-24 md:py-32 px-6 md:px-24">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="font-heading text-5xl md:text-9xl font-black uppercase mb-16 md:20 leading-none">Consultoria</h2>
+            <div class="grid md:grid-cols-2 gap-4 md:gap-px bg-black/5 md:bg-black/10 border border-black/10">
+                <div class="bg-white p-8 md:p-12 hover:bg-zinc-50 transition-colors">
+                    <h3 class="text-xl md:text-2xl font-bold uppercase mb-4 md:mb-6 tracking-tighter text-[--copper]">Otimização de Mineradoras</h3>
+                    <p class="text-zinc-500 text-sm md:text-base mb-8">Análise técnica para aumento de produtividade, redução de perdas no processo de lavra e gestão estratégica de frotas.</p>
+                </div>
+                <div class="bg-white p-8 md:p-12 hover:bg-zinc-50 transition-colors">
+                    <h3 class="text-xl md:text-2xl font-bold uppercase mb-4 md:mb-6 tracking-tighter text-[--copper]">Projetos & Viabilidade</h3>
+                    <p class="text-zinc-500 text-sm md:text-base mb-8">Elaboração de PAE, planos de fechamento de mina e estudos de viabilidade econômica para investidores.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio" class="py-24 md:py-32 px-6 md:px-24">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex justify-between items-end mb-12 border-b border-white/10 pb-8">
+                <h2 class="font-heading text-4xl md:text-5xl font-bold uppercase">Portfólio</h2>
+                <span class="hidden md:block text-[10px] uppercase tracking-[0.4em] opacity-40 mb-2">Clique para expandir</span>
+            </div>
+            
+            <div class="divide-y divide-white/10">
+                <div class="project-item group cursor-pointer" onclick="toggleProject(this)">
+                    <div class="flex justify-between items-center py-8 md:py-12">
+                        <h3 class="text-2xl md:text-6xl font-heading font-medium uppercase group-hover:text-[--copper] transition-all max-w-[80%]">Gestão de Lavra Ferro</h3>
+                        <span class="plus-icon text-3xl md:text-4xl transition-transform duration-500">+</span>
+                    </div>
+                    <div class="project-content">
+                        <div class="grid md:grid-cols-3 gap-8 md:gap-12">
+                            <div class="md:col-span-2">
+                                <p class="text-zinc-400 text-base md:text-lg leading-relaxed mb-6">Redesenho completo do fluxo de extração em mina de ferro, resultando em otimização de 15% no custo por tonelada movimentada.</p>
+                                <button class="text-[--copper] border border-[--copper]/30 px-6 py-2 text-[10px] uppercase tracking-widest">Detalhes Técnicos</button>
+                            </div>
+                            <div class="grid grid-cols-2 md:block gap-4 md:space-y-4">
+                                <div><p class="text-[10px] uppercase opacity-40">Setor</p><p class="text-xs uppercase">Grande Porte</p></div>
+                                <div><p class="text-[10px] uppercase opacity-40">Ano</p><p class="text-xs">2024</p></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-item group cursor-pointer" onclick="toggleProject(this)">
+                    <div class="flex justify-between items-center py-8 md:py-12">
+                        <h3 class="text-2xl md:text-6xl font-heading font-medium uppercase group-hover:text-[--copper] transition-all max-w-[80%]">Estudo Quartzito MG</h3>
+                        <span class="plus-icon text-3xl md:text-4xl transition-transform duration-500">+</span>
+                    </div>
+                    <div class="project-content">
+                        <div class="grid md:grid-cols-3 gap-8 md:gap-12">
+                            <div class="md:col-span-2">
+                                <p class="text-zinc-400 text-base md:text-lg leading-relaxed mb-6">Consultoria técnica para viabilização de extração sustentável de Quartzito em Grão Mogol, integrando geologia de campo.</p>
+                                <button class="text-[--copper] border border-[--copper]/30 px-6 py-2 text-[10px] uppercase tracking-widest">Detalhes Técnicos</button>
+                            </div>
+                            <div class="grid grid-cols-2 md:block gap-4 md:space-y-4">
+                                <div><p class="text-[10px] uppercase opacity-40">Setor</p><p class="text-xs uppercase">Minas Gerais</p></div>
+                                <div><p class="text-[10px] uppercase opacity-40">Ano</p><p class="text-xs">2023</p></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="min-h-screen flex items-center justify-center text-center px-6">
+        <div>
+            <h2 class="font-heading text-5xl md:text-[8vw] font-black uppercase mb-12">VAMOS<br>INICIAR?</h2>
+            <a href="mailto:gabrieldiascorreia@outlook.com" class="text-lg md:text-3xl text-[--copper] underline underline-offset-8 break-all">
+                gabrieldiascorreia@outlook.com
+            </a>
+            <p class="mt-20 text-[10px] uppercase tracking-[0.4em] opacity-30">Grão Mogol, MG</p>
+        </div>
+    </section>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        const menuToggle = document.getElementById('menu-toggle');
+        const closeMenu = document.getElementById('close-menu');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.style.display = 'flex';
+            gsap.from(mobileMenu, { opacity: 0, duration: 0.5 });
+        });
+
+        const closeMenuFunc = () => {
+            gsap.to(mobileMenu, { opacity: 0, duration: 0.5, onComplete: () => {
+                mobileMenu.style.display = 'none';
+            }});
+        };
+
+        closeMenu.addEventListener('click', closeMenuFunc);
+        mobileLinks.forEach(link => link.addEventListener('click', closeMenuFunc));
+
+        window.addEventListener('load', () => {
+            const tl = gsap.timeline();
+            tl.to(".loader-line", { width: "100%", duration: 1, ease: "power2.inOut" })
+              .to("#preloader", { y: "-100%", duration: 0.8, ease: "expo.inOut" });
+        });
+
+        function toggleProject(element) {
+            const isActive = element.classList.contains('active');
+            document.querySelectorAll('.project-item').forEach(item => item.classList.remove('active'));
+            if (!isActive) element.classList.add('active');
+            setTimeout(() => { ScrollTrigger.refresh(); }, 700);
+        }
+
+        gsap.to("body", {
+            scrollTrigger: {
+                trigger: "#services",
+                start: "top center",
+                end: "bottom center",
+                scrub: true
+            },
+            backgroundColor: "#ffffff",
+            color: "#000"
+        });
+    </script>
+</body>
+</html>
